@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>চেক সহায়ক</title>
+<style>
+body{margin:0;font-family:sans-serif;background:#f4f8fb;color:#14213d;line-height:1.6}
+h1{margin:0;background:#0b4f7c;color:#fff;padding:14px;font-size:20px}
+main{padding:14px 14px 80px}
+input{width:100%;box-sizing:border-box;font-size:22px;padding:10px}
+.c{background:#fff;border-radius:10px;padding:10px 14px;margin:10px 0}
+b{color:#0b4f7c}
+nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:#0b4f7c}
+nav button{flex:1;background:none;border:0;color:#fff;font-size:15px;padding:16px 2px}
+section{display:none}
+section.on{display:block}
+</style>
+</head>
+<body>
+<h1>চেক সহায়ক</h1>
+<main>
+<section class="on">
+  <p>টাকার অঙ্ক লিখুন (পূর্ণ টাকা):</p>
+  <input id="n" inputmode="numeric" placeholder="যেমন ১৩০০০০">
+  <div id="out"></div>
+</section>
+<section><div id="list"></div></section>
+<section>
+  <div class="c"><b>চেক লেখার নিয়ম</b>
+    <ol>
+      <li>তারিখ ও প্রাপকের নাম পরিষ্কার করে লিখুন।</li>
+      <li>সংখ্যায় কমা দিন, শেষে /- দিন।</li>
+      <li>কথার শেষে “মাত্র” বা “Only” দিন।</li>
+      <li>কথা ও সংখ্যা মিলিয়ে দেখুন।</li>
+      <li>কাটাকাটি হলে নতুন চেক লিখুন।</li>
+    </ol>
+  </div>
+  <div class="c"><b>নিরাপত্তা</b>
+    <ul>
+      <li>অ্যাকাউন্টে জমার জন্য A/C Payee ক্রস করুন।</li>
+      <li>নমুনা স্বাক্ষরের সাথে মিল রাখুন।</li>
+      <li>খালি চেকে কখনো সই করবেন না।</li>
+    </ul>
+  </div>
+</section>
+</main>
+<nav>
+  <button onclick="go(0)">কথায় লিখুন</button>
+  <button onclick="go(1)">তালিকা</button>
+  <button onclick="go(2)">নিয়ম</button>
+</nav>
+<script>
+const B='শূন্য এক দুই তিন চার পাঁচ ছয় সাত আট নয় দশ এগারো বারো তেরো চৌদ্দ পনেরো ষোলো সতেরো আঠারো উনিশ বিশ একুশ বাইশ তেইশ চব্বিশ পঁচিশ ছাব্বিশ সাতাশ আটাশ ঊনত্রিশ ত্রিশ একত্রিশ বত্রিশ তেত্রিশ চৌত্রিশ পঁয়ত্রিশ ছত্রিশ সাঁইত্রিশ আটত্রিশ ঊনচল্লিশ চল্লিশ একচল্লিশ বিয়াল্লিশ তেতাল্লিশ চুয়াল্লিশ পঁয়তাল্লিশ ছেচল্লিশ সাতচল্লিশ আটচল্লিশ ঊনপঞ্চাশ পঞ্চাশ একান্ন বায়ান্ন তিপ্পান্ন চুয়ান্ন পঞ্চান্ন ছাপ্পান্ন সাতান্ন আটান্ন ঊনষাট ষাট একষট্টি বাষট্টি তেষট্টি চৌষট্টি পঁয়ষট্টি ছেষট্টি সাতষট্টি আটষট্টি ঊনসত্তর সত্তর একাত্তর বাহাত্তর তিয়াত্তর চুয়াত্তর পঁচাত্তর ছিয়াত্তর সাতাত্তর আটাত্তর ঊনআশি আশি একাশি বিরাশি তিরাশি চুরাশি পঁচাশি ছিয়াশি সাতাশি আটাশি ঊননব্বই নব্বই একানব্বই বিরানব্বই তিরানব্বই চুরানব্বই পঁচানব্বই ছিয়ানব্বই সাতানব্বই আটানব্বই নিরানব্বই'.split(' ');
+const O='Zero One Two Three Four Five Six Seven Eight Nine Ten Eleven Twelve Thirteen Fourteen Fifteen Sixteen Seventeen Eighteen Nineteen'.split(' ');
+const T=['','','Twenty','Thirty','Forty','Fifty','Sixty','Seventy','Eighty','Ninety'];
+const E=n=>n<20?O[n]:T[Math.floor(n/10)]+(n%10?' '+O[n%10]:'');
+
+function words(n,f,u){
+  let p=[];
+  if(n>=1e7){p.push(words(Math.floor(n/1e7),f,u)+' '+u[0]);n%=1e7}
+  for(const [d,i] of [[1e5,1],[1e3,2],[100,3]]){
+    const q=Math.floor(n/d);
+    if(q){p.push(f(q)+(u[i]==='শ'?'':' ')+u[i]);n%=d}
+  }
+  if(n)p.push(f(n));
+  return p.join(' ');
+}
+const bw=n=>words(n,i=>B[i],['কোটি','লক্ষ','হাজার','শ'])+' টাকা মাত্র';
+const ew=n=>words(n,E,['Crore','Lakh','Thousand','Hundred'])+' Taka Only';
+const bd=s=>s.replace(/\d/g,d=>'০১২৩৪৫৬৭৮৯'[d]);
+const fmt=n=>bd(n.toLocaleString('en-IN'))+'/-';
+const card=n=>`<div class="c"><b>${fmt(n)}</b><br>${bw(n)}<br><small>${ew(n)}</small></div>`;
+
+document.getElementById('n').oninput=e=>{
+  const s=e.target.value.replace(/[০-৯]/g,d=>'০১২৩৪৫৬৭৮৯'.indexOf(d)).replace(/[,\s]/g,'');
+  const o=document.getElementById('out');
+  o.innerHTML=!s?'':/^\d{1,9}$/.test(s)&&+s>0?card(+s):'শুধু ১ থেকে ৯৯,৯৯,৯৯,৯৯৯ পর্যন্ত পূর্ণ সংখ্যা লিখুন।';
+};
+
+let h='';
+for(const n of [1000,5000,10000,50000])h+=card(n);
+for(let n=100000;n<=1030000;n+=10000)h+=card(n);
+document.getElementById('list').innerHTML=h;
+
+function go(i){
+  document.querySelectorAll('section').forEach((s,j)=>s.classList.toggle('on',i===j));
+  scrollTo(0,0);
+}
+</script>
+</body>
+</html>
